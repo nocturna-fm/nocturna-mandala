@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "nocturna-mandala",
+  "name": "Nocturna Mandala",
+  "author": "Nocturna",
+  "license": "LicenseRef-Nocturna-Proprietary",
+  "tagline": "A psytrance groovebox for the FM-1: a whole track from an empty project",
+  "description": "Nocturna Mandala (PSY-1) turns the FM-1 into a psytrance groovebox: ten tracks of synthesised kick, rolling FM bass, percussion and 4-operator FM, a 64-step sequencer, scenes and an arrangement, two LFOs and an envelope a track, MIDI clock in and out, a send delay and four project slots.",
+  "tags": ["groovebox", "sequencer", "fm"],
+  "install": "https://nocturna-fm.github.io/nocturna-mandala/install/",
+  "site": "https://nocturna-fm.github.io/nocturna-mandala/",
+  "source": "https://github.com/nocturna-fm/nocturna-mandala",
+  "screenshot": "docs/img/screen.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "second-core", "velocity", "pressure", "screen-reader", "companion"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hugelton Instruments). All synthesis and sound design is the project's own."
+}

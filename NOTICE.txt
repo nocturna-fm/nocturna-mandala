@@ -1,0 +1,42 @@
+THIRD-PARTY NOTICES — Nocturna Mandala firmware
+
+The Nocturna Mandala firmware is proprietary (see LICENSE.txt). It is built on
+open-source components that are licensed to you separately under their own
+terms, which are not changed by our license. Those components are listed below.
+
+-------------------------------------------------------------------------------
+1. fm1-base and felucca-bsp — Mozilla Public License 2.0 (MPL-2.0)
+-------------------------------------------------------------------------------
+   Copyright (c) Charles Vestal and contributors.
+   Derived from Felucca by Leo Kuroshita (Hügelton Instruments).
+   Source: https://github.com/charlesvestal/fm1-base
+   Exact revision used to build this release:
+   c191340ae6b302e0eb8bd5645d76b09b946ba83e
+
+   The firmware links MPL-2.0 licensed files from fm1-base. The MPL applies to
+   those files only ("file-level copyleft"); it permits distributing the
+   combined executable under our proprietary license, provided the source form
+   of the MPL-covered files remains available to you. We used fm1-base
+   unmodified, pinned to the revision above, so its source is the public
+   repository at that revision.
+
+   The firmware does NOT include the GPL-3.0-only components of fm1-base
+   (the Bluetooth and Wi-Fi stacks): the radio is disabled at build time, so
+   those files are not compiled into this binary.
+
+-------------------------------------------------------------------------------
+2. build.sh — Mozilla Public License 2.0 (MPL-2.0)
+-------------------------------------------------------------------------------
+   The build script shipped with the source is a modified version of a
+   build.sh from charlesvestal/fm1-amb (MPL-2.0). Under the MPL its source form
+   is available on request and in the project's distribution.
+
+-------------------------------------------------------------------------------
+3. micro-ecc — BSD 2-Clause
+-------------------------------------------------------------------------------
+   Included in fm1-base; not compiled into this binary (used only by the
+   Bluetooth stack, which is disabled). Listed for completeness.
+
+-------------------------------------------------------------------------------
+A copy of the Mozilla Public License 2.0 is included as MPL-2.0.txt.
+For the MPL-covered source, see the fm1-base repository and revision above.

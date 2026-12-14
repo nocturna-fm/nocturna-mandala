@@ -1,0 +1,75 @@
+NOCTURNA MANDALA FIRMWARE — END USER LICENSE AGREEMENT
+Version 1.0
+
+Copyright (c) 2026 the Nocturna project. All rights reserved.
+
+This End User License Agreement ("Agreement") is a legal agreement between you
+("you") and the author of the Nocturna Mandala firmware ("we", "us") for the
+Nocturna Mandala firmware binary and its accompanying documentation (together,
+the "Software"). By downloading, installing, flashing or using the Software you
+agree to this Agreement. If you do not agree, do not use the Software.
+
+1. LICENSE GRANT
+   We grant you a personal, non-exclusive, non-transferable, revocable license
+   to download the Software and flash and use one copy on an M-VAVE FM-1 device
+   that you own or control, for your own personal or internal use.
+
+2. RESTRICTIONS
+   Except to the extent this is a right that applicable law grants you and that
+   cannot be waived by contract, you may not:
+   (a) sell, rent, lease, sublicense, distribute or otherwise make the Software
+       available to any third party;
+   (b) reverse engineer, decompile, disassemble or otherwise attempt to derive
+       the source code of the Software, or defeat or circumvent any technical
+       measure in it;
+   (c) modify, adapt, translate or create derivative works of the Software;
+   (d) remove or alter any copyright, trademark or other proprietary notice.
+
+   This Agreement covers only the proprietary Software. It does not restrict
+   your rights in third-party components that are licensed to you separately;
+   see the NOTICE file that accompanies the Software.
+
+3. OWNERSHIP
+   The Software is licensed, not sold. We and our licensors retain all right,
+   title and interest in and to the Software, including all intellectual
+   property rights. No rights are granted except as expressly set out here.
+
+4. NO AFFILIATION
+   The Nocturna project and this Software are independent and are not
+   affiliated with, endorsed by or sponsored by M-VAVE, Zhuhai Shengke
+   Intelligent Technology Co., Ltd., JieLi Technology or any of their
+   affiliates. "M-VAVE", "FM-1" and any related names are the property of their
+   respective owners and are used only to identify the hardware the Software
+   runs on.
+
+5. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. YOU USE THE SOFTWARE
+   AT YOUR OWN RISK.
+
+6. FLASHING RISK
+   Installing firmware replaces software on your device. This can erase your
+   projects and samples and, if it is interrupted or if a defect occurs, can
+   leave the device unusable ("bricked"). Back up your device and your data
+   before you flash. You are solely responsible for deciding to flash and for
+   the outcome.
+
+7. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT WILL WE BE
+   LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE
+   DAMAGES, OR FOR ANY LOSS OF DATA, PROFITS OR DEVICE FUNCTION, ARISING OUT OF
+   OR RELATED TO THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+   DAMAGES. NOTHING IN THIS AGREEMENT EXCLUDES OR LIMITS LIABILITY THAT CANNOT
+   BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW, INCLUDING YOUR MANDATORY
+   STATUTORY RIGHTS AS A CONSUMER.
+
+8. TERMINATION
+   This Agreement is effective until terminated. It terminates automatically if
+   you breach it. On termination you must stop using the Software and remove it.
+
+9. GENERAL
+   If any provision is held unenforceable, the rest remains in effect. This
+   Agreement is the entire agreement between you and us about the Software.
+
+Contact: https://github.com/nocturna-fm/nocturna-mandala

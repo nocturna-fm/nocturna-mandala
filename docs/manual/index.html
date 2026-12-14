@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nocturna-mandala: Nocturna Mandala — Manual</title>
+<meta name="description" content="Nocturna Mandala — Manual for nocturna-mandala, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">nocturna-mandala</a>
+<h1>Nocturna Mandala — Manual</h1>
+<p>A reference to every control and every menu of the Nocturna Mandala firmware for the M-VAVE FM-1. The firmware is a psytrance groovebox: ten tracks, each a dedicated engine, driven by a 64-step sequencer with scenes and an arrangement. There is also an on-screen guide on the device itself.</p>
+<hr>
+<h2 id="s1"><span class="num">1</span>The idea</h2>
+<p>You build a whole track on the FM-1 alone. Each of the <strong>ten tracks</strong> is a sound engine (kick, bass, percussion, FM, acid, pad). You program each track's <strong>steps</strong>, shape its <strong>sound</strong>, add <strong>modulation</strong> and <strong>effects</strong>, group patterns into <strong>scenes</strong>, and lay scenes out into an <strong>arrangement</strong>. Four <strong>project slots</strong> hold your work.</p>
+<h2 id="s2"><span class="num">2</span>Controls</h2>
+<p><strong>Transport and editing</strong></p>
+<ul><li><strong>PLAY</strong> — start/stop. <strong>SELECT + PLAY</strong> — play from the top.</li><li><strong>REC</strong> — record live: notes and knob moves go into the pattern, quantised.</li><li><strong>SAVE</strong> — save the project to its slot. <strong>Hold SAVE</strong> — "save as" (choose a slot).</li><li><strong>OCT− / OCT+</strong> — move the keyboard an octave. In the <strong>STEPS</strong> view they turn the step page.</li></ul>
+<p><strong>Choosing and shaping</strong></p>
+<ul><li><strong>SELECT</strong> — choose the track to edit (the keys and the screen follow it).</li><li><strong>ALGORITHM</strong> — choose the track's <strong>engine</strong> (its kind of sound). <strong>SELECT</strong> confirms.</li><li><strong>PRESETS</strong> — browse the track's <strong>patterns</strong>. In <strong>SOUND</strong> it browses <strong>presets</strong>; in <strong>PROJECT</strong> it picks a <strong>slot</strong> to load.</li><li><strong>K1–K4</strong> — the four footer knobs; they control the four values shown at the bottom of the current page.</li></ul>
+<p><strong>The keyboard (the white and black keys)</strong></p>
+<ul><li>The white keys <strong>play the current track</strong> in the project's scale.</li><li><strong>Hold a black key + a white key:</strong> <strong>C#</strong> mute that track, <strong>D#</strong> solo it (white key <em>n</em> = track <em>n</em>).</li><li><strong>Tapped alone:</strong> <strong>F#</strong> copy the current pattern, <strong>G#</strong> paste, <strong>hold A#</strong> clear it.</li></ul>
+<p><strong>The views</strong> — one button each: <strong>HOME</strong> (TRACKS), <strong>SEQ</strong> (STEPS), <strong>EDIT</strong> (SOUND), <strong>FX</strong> (EFFECTS), <strong>GLO</strong> (PROJECT), <strong>LFO</strong>, <strong>ENV</strong> (ENVELOPE), <strong>ARP</strong> (SCENES). Press a view's button again to step through its pages.</p>
+<hr>
+<h2 id="s3"><span class="num">3</span>The menus</h2>
+<p>Each view has one or more pages; its button cycles them. The page title shows at the top.</p>
+<h3 id="home-tracks-button-home">HOME — TRACKS <em>(button HOME)</em></h3>
+<ul><li><strong>TRACKS</strong> — the ten tracks at a glance: level, mute/solo, which are playing.</li><li><strong>MIXER</strong> — per-channel levels in <strong>dB</strong>, pan and sends.</li><li><strong>ARPEGGIATOR</strong> — the track's arpeggiator: on/off, rate, octaves, gate.</li><li><strong>KEY &amp; MIDI</strong> — the track's MIDI channel and note mapping.</li></ul>
+<h3 id="seq-steps-button-seq">SEQ — STEPS <em>(button SEQ)</em></h3>
+<ul><li><strong>STEPS</strong> — the 64-step grid: enter notes, with per-step velocity, length, tie, probability, micro-timing, ratchet, accent and slide. <strong>OCT± turns the page</strong> of steps here. Hold a step to edit its parameter locks.</li><li><strong>GENERATE</strong> — fills and pattern tools to seed or vary a pattern.</li></ul>
+<h3 id="edit-sound-button-edit">EDIT — SOUND <em>(button EDIT)</em></h3>
+<ul><li><strong>SOUND 1 / 2 / 3</strong> — the engine's main sound parameters, over three pages.</li><li><strong>FILTER</strong> — the track filter: type (low-/high-/band-pass), cutoff, resonance.</li><li><strong>EQ CUTS</strong> — the track EQ's high-pass and low-pass.</li><li><strong>EQ BANDS</strong> — the track EQ's low and mid bands.</li><li><strong>INSERT</strong> — the track's insert effect and its amount.</li></ul>
+<h3 id="fx-effects-button-fx">FX — EFFECTS <em>(button FX)</em></h3>
+<ul><li><strong>DELAY</strong> — the send delay: time, feedback, tone, level.</li><li><strong>DELAY: MODE</strong> — delay mode, low-cut, ducking, freeze.</li><li><strong>REVERB</strong> — the send reverb: size, tone, level.</li><li><strong>REVERB: ROOM</strong> — reverb pre-delay, low-cut, modulation, ducking.</li><li><strong>MASTER</strong> — the master DJ filter and compressor.</li><li><strong>SIDECHAIN</strong> — the kick-driven sidechain: source, depth, release.</li><li><strong>MASTER: EQ</strong> — the master EQ (low/mid/high, width).</li><li><strong>OUTPUT</strong> — output level and limiter.</li><li><strong>PUMP</strong> — the global pump (sidechain-style movement): rate and curve.</li></ul>
+<h3 id="glo-project-button-glo">GLO — PROJECT <em>(button GLO)</em></h3>
+<ul><li><strong>PROJECT</strong> — tempo, scale, root, swing; the four slots (<strong>PRESETS</strong> picks one to load); CPU.</li><li><strong>SYSTEM</strong> — the clock settings (MIDI clock in/out) and device options.</li></ul>
+<h3 id="lfo-button-lfo">LFO <em>(button LFO)</em></h3>
+<ul><li><strong>LFO 1 / LFO 2</strong> — the track's two LFOs: shape, rate (synced or free), destination, depth.</li><li><strong>MACROS</strong> — the four macros' current values.</li><li><strong>ROUTES</strong> — where each macro is routed (up to four destinations each).</li></ul>
+<h3 id="env-envelope-button-env">ENV — ENVELOPE <em>(button ENV)</em></h3>
+<ul><li><strong>ENVELOPE</strong> — the track's modulation envelope: attack, decay, sustain, release.</li><li><strong>DEST</strong> — where the envelope is routed, and its depth.</li></ul>
+<h3 id="arp-scenes-button-arp">ARP — SCENES <em>(button ARP)</em></h3>
+<ul><li><strong>SCENES</strong> — the 16 scenes (patterns + mutes). A key jumps to its scene; <strong>hold SELECT</strong> to store the current state into that scene. Changes are quantised.</li><li><strong>ARRANGE</strong> — the 64-part arrangement: a sequence of scenes over bars; song mode plays it from the top and stops.</li><li><strong>SECTION</strong> — sections, fills and macro ramps within the arrangement.</li><li><strong>PERFORM</strong> — live performance effects held on the white keys.</li></ul>
+<hr>
+<h2 id="s4"><span class="num">4</span>A quick start</h2>
+<ol><li><strong>PLAY</strong> — the empty project is silent; pick a track with <strong>SELECT</strong>.</li><li><strong>ALGORITHM</strong> to choose its engine; <strong>PRESETS</strong> to try a preset in <strong>SOUND</strong>.</li><li><strong>SEQ</strong> → <strong>STEPS</strong>: enter a pattern (or <strong>REC</strong> and play it in live).</li><li>Shape it in <strong>EDIT</strong> (sound, filter, EQ) and add <strong>FX</strong>.</li><li>Repeat for other tracks; mute/solo with the black keys.</li><li><strong>ARP</strong> → <strong>SCENES</strong>: store a scene; build an <strong>ARRANGE</strong> for a full track.</li><li><strong>SAVE</strong> to a slot. Record the result over <strong>USB audio</strong> into your DAW.</li></ol>
+<h2 id="s5"><span class="num">5</span>Projects, slots and recording</h2>
+<ul><li><strong>Four slots</strong> hold projects; <strong>SAVE</strong> writes the current slot, <strong>hold SAVE</strong> saves to another. Slots export to a computer as files (the companion), and a loaded project is validated so a shared file cannot crash the device.</li><li><strong>Recording:</strong> the FM-1 is a USB audio input and a MIDI device — arm a track in your DAW and record; no driver needed. MIDI clock keeps it in sync (in and out, USB or TRS).</li></ul>
+<hr>
+<p><em>Nocturna · Nocturna Mandala for the M-VAVE FM-1.</em></p>
+</main>
+</div>
+</body>
+</html>
